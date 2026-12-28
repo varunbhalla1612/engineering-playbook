@@ -6,9 +6,9 @@ Target: Anthropic, OpenAI, Google DeepMind and similar AI teams.
 
 ## 1. [Coding](01-coding/)
 
-- **Resource:** [NeetCode](https://neetcode.io/practice) — practice common coding patterns.
+- **Resource:** [NeetCode 150](https://neetcode.io/practice/practice/neetcode150).
 - **Focus:** Python, data structures, algorithms, practical coding and testing.
-- **Start:** Arrays & hashing, heaps and Top K Frequent Elements. Reuse the existing notes in this folder.
+- **Start:** Arrays & Hashing. Follow the NeetCode 150 list in order.
 
 ## 2. [Machine Learning & Deep Learning](02-ml-deep-learning/)
 
