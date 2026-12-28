@@ -1,33 +1,37 @@
-# AI Engineering Interview Playbook
+# AI Engineering Interview Prep
 
-**January–June 2027 | Research Engineer / Applied AI Engineer**
+January–June 2027 · Research Engineer / Applied AI Engineer
 
-Goal: become interview-ready for Anthropic, OpenAI, Google DeepMind and comparable AI teams. Learn by implementing, testing and explaining solutions independently.
+Target: Anthropic, OpenAI, Google DeepMind and similar AI teams.
 
-## Start here
+## 1. [Coding](01-coding/)
 
-| Track | Primary resources | Budget | Start today |
-|---|---|---:|---|
-| [01 Coding](01-coding/README.md) | NeetCode + practical Python | 55h | Re-solve Top K Frequent Elements |
-| [02 ML & deep learning](02-ml-deep-learning/README.md) | Karpathy + Deep-ML | 45h | Start Micrograd |
-| [03 Generative AI & LLMs](03-generative-ai-llms/README.md) | Stanford CS336 | 55h | Read overview and tokenization |
-| [04 System design](04-system-design/README.md) | Hello Interview | 25h | Read delivery framework |
+- **Resource:** [NeetCode](https://neetcode.io/practice) — practice common coding patterns.
+- **Focus:** Python, data structures, algorithms, practical coding and testing.
+- **Start:** Arrays & hashing, heaps and Top K Frequent Elements. Reuse the existing notes in this folder.
 
-**[Open the progress tracker →](TRACKER.md)** · [Six-month roadmap](ROADMAP.md) · [Interview evidence & resource rationale](SOURCES.md)
+## 2. [Machine Learning & Deep Learning](02-ml-deep-learning/)
 
-Initial budget: 180 hours (about 7 hours/week over six months). This is an estimate, not a quota.
+- **Learn:** [Karpathy — Neural Networks: Zero to Hero](https://github.com/karpathy/nn-zero-to-hero).
+- **Practice:** [Deep-ML](https://www.deep-ml.com/).
+- **Focus:** ML fundamentals, backpropagation, optimization, PyTorch and model evaluation.
+- **Start:** Karpathy's first lecture (Micrograd). Implement the code yourself.
 
-## How to maintain this repo
+## 3. [Generative AI & LLMs](03-generative-ai-llms/)
 
-1. Choose the next unfinished task from the tracker.
-2. Learn only what is necessary for that task.
-3. Attempt independently; test and explain the solution. Use AI for hints and review rather than generating the answer.
-4. Save your own notes or implementation inside the relevant track, and link it in the tracker.
-5. Tick the task only when you meet its completion criterion. Record mistakes and revisit them.
-6. After roughly 50 hours, do a mock assessment and adjust the plan based on gaps.
+- **Resource:** [Stanford CS336 — Language Modeling from Scratch](https://cs336.stanford.edu/).
+- **Focus:** Tokenization, transformers, training, fine-tuning, inference and LLM evaluations.
+- **Start:** Course introduction and tokenization. Attempt selected assignments as you learn; skip large-scale training for now.
 
-No rigid weekly calendar. No need to finish every course. Behavioral prep is excluded for now.
+## 4. [System Design](04-system-design/)
 
-Existing coding notes have been retained. The previous full playbook is preserved on the [archive branch](https://github.com/varunbhalla1612/engineering-playbook/tree/archive/pre-2027-playbook).
+- **Learn:** [Hello Interview — System Design](https://www.hellointerview.com/learn/system-design/in-a-hurry/introduction).
+- **ML reference:** [Full Stack Deep Learning](https://fullstackdeeplearning.com/).
+- **Focus:** Software architecture, scalability, model serving, evaluation pipelines and reliability.
+- **Start:** The system design delivery framework.
 
-This repository is public. Use original code, public datasets and synthetic examples only; never commit employer/customer data, credentials or confidential interview material.
+## How to use this repo
+
+Pick one topic, learn it, practice independently and save your notes or code in the corresponding folder. No fixed weekly schedule or requirement to finish every course. Review progress monthly and adjust only if practice reveals a gap.
+
+These resources are a foundation, not an official interview syllabus. For role-specific requirements, refer to [Anthropic Careers](https://www.anthropic.com/careers) and the [OpenAI Interview Guide](https://openai.com/interview-guide/). Keep all notes and examples suitable for a public repository.
