@@ -3,6 +3,7 @@
 1. [Contains Duplicate](#contains-duplicate)
 2. [Valid Anagram](#valid-anagram)
 3. [Two Sum](#two-sum)
+4. [Group Anagrams](#group-anagrams)
 
 ## Contains Duplicate
 
@@ -86,5 +87,39 @@ def twoSum(self, nums: list[int], target: int) -> list[int]:
 **Complexity:** O(n) average time · O(n) space.
 
 **Remember:** Check before storing so you never pair a number with itself. For [3, 3] and target 6, the first 3 stores {3: 0}. The second returns [0, 1].
+
+</details>
+
+
+## Group Anagrams
+
+[NeetCode · Medium](https://neetcode.io/problems/anagram-groups/question)
+
+What key would put "eat" and "tea" in the same group but keep "eats" separate?
+
+<details>
+<summary>Show approach and solution</summary>
+
+**Intuition:** Start fresh for each word. Count its lowercase letters, then turn the counts into a tuple so it can serve as a dictionary key.
+
+~~~python
+def groupAnagrams(self, strs: list[str]) -> list[list[str]]:
+    groups = {}
+    for word in strs:
+        counts = [0] * 26
+        for char in word:
+            counts[ord(char) - ord('a')] += 1
+
+        key = tuple(counts)
+        if key not in groups:
+            groups[key] = []
+        groups[key].append(word)
+
+    return list(groups.values())
+~~~
+
+**Complexity:** O(n + total characters) average time · O(n) space for n words and a fixed alphabet.
+
+**Remember:** Use `append(word)`. Adding `+ [word]` copies the whole group each time.
 
 </details>
