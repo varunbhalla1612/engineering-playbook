@@ -2,6 +2,7 @@
 
 1. [Contains Duplicate](#contains-duplicate)
 2. [Valid Anagram](#valid-anagram)
+3. [Two Sum](#two-sum)
 
 ## Contains Duplicate
 
@@ -58,5 +59,32 @@ def isAnagram(self, s: str, t: str) -> bool:
 **Complexity:** O(n) time · O(1) space (26 counters).
 
 **Remember:** For "ab" and "cd", the counts start with [1, 1, -1, -1]. Their sum is zero, but the individual counts are not.
+
+</details>
+
+
+## Two Sum
+
+[NeetCode · Easy](https://neetcode.io/problems/two-integer-sum/question)
+
+What should you remember about each number so you can return both indices in one pass?
+
+<details>
+<summary>Show approach and solution</summary>
+
+**Intuition:** Store the number you still need as the key and the index that needs it as the value. If the current number is a key, you have a pair.
+
+~~~python
+def twoSum(self, nums: list[int], target: int) -> list[int]:
+    needed = {}
+    for i, num in enumerate(nums):
+        if num in needed:
+            return [needed[num], i]
+        needed[target - num] = i
+~~~
+
+**Complexity:** O(n) average time · O(n) space.
+
+**Remember:** Check before storing so you never pair a number with itself. For [3, 3] and target 6, the first 3 stores {3: 0}. The second returns [0, 1].
 
 </details>
