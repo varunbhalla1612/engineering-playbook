@@ -80,6 +80,21 @@ while heap:
 
 **Repeated pops give sorted output and empty the heap.** Reading the list does neither.
 
+### Worst-case pop: all the way down
+
+Start with [1, 2, 3, 4, 5, 6, 8]. Pop 1 and move the last value, 8, to the root.
+
+~~~text
+Before         Move 8 up      Swap with 2    Swap with 4
+     1              8              2              2
+   /   \          /   \          /   \          /   \
+  2     3   ->   2     3   ->   8     3   ->   4     3
+ / \   / \       / \   /        / \   /        / \   /
+4   5 6   8    4   5 6        4   5 6        8   5 6
+~~~
+
+Follow **8**. It swaps with the smaller child each time: first 2, then 4. It travels down one path, at most one swap per level. That's **O(log n)** in the worst case.
+
 ## Does every push take log n steps?
 
 **No.** Start each example from [1, 2, 8, 5, 3]. The next open spot is under 8.
@@ -106,3 +121,23 @@ Each level fits twice as many nodes: 1, 2, 4, 8, ... Doubling the heap size adds
 | Build with `heapq.heapify(values)` | O(n) |
 
 **Max-heap shortcut for numbers:** Push `-value` and negate the popped result. The most negative number represents the largest original value.
+
+
+## Python heapq cheat sheet
+
+~~~python
+import heapq
+
+heap = [8, 3, 5]
+heapq.heapify(heap)         # Make a min-heap in place
+heapq.heappush(heap, 2)     # Insert 2
+print(heap[0])              # Peek: 2 stays in the heap
+print(heapq.heappop(heap))  # Remove and return 2
+print(heap[0])              # Now the minimum is 3
+~~~
+
+## When to think of a heap
+
+- Find the top K items or the Kth largest or smallest value.
+- Repeatedly get the minimum or maximum as items change.
+- Process the next task by priority rather than arrival time.
