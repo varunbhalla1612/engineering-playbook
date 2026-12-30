@@ -4,6 +4,7 @@
 2. [Valid Anagram](#valid-anagram)
 3. [Two Sum](#two-sum)
 4. [Group Anagrams](#group-anagrams)
+5. [Top K Frequent Elements](#top-k-frequent-elements)
 
 ## Contains Duplicate
 
@@ -121,5 +122,49 @@ def groupAnagrams(self, strs: list[str]) -> list[list[str]]:
 **Complexity:** O(n + total characters) average time · O(n) space for n words and a fixed alphabet.
 
 **Remember:** Use `append(word)`. Adding `+ [word]` copies the whole group each time.
+
+</details>
+
+
+## Top K Frequent Elements
+
+[NeetCode · Medium](https://neetcode.io/problems/top-k-elements-in-list/question) · [Heap refresher](heap.md)
+
+Why can't you just take the first k entries after heapifying?
+
+<details>
+<summary>Show approach and solution</summary>
+
+**Intuition:** Store `(-count, number)`. Python compares the first tuple item first, so the highest frequency comes out first.
+
+~~~text
+Counts: 1 appears 5 times, 2 twice, 3 four times.  k = 2
+
+          (-5, 1)           Pop 1: (-5, 1) -> 1
+          /     \           Pop 2: (-4, 3) -> 3
+     (-2, 2)   (-4, 3)
+
+List order: [(-5, 1), (-2, 2), (-4, 3)]
+Slice [:2] -> [1, 2]  Wrong: siblings aren't sorted.
+Two pops   -> [1, 3]  Correct: each pop restores the heap.
+~~~
+
+~~~python
+import heapq
+from collections import defaultdict
+
+def topKFrequent(self, nums: list[int], k: int) -> list[int]:
+    counts = defaultdict(int)
+    for num in nums:
+        counts[num] += 1
+
+    heap = [(-count, num) for num, count in counts.items()]
+    heapq.heapify(heap)
+    return [heapq.heappop(heap)[1] for _ in range(k)]
+~~~
+
+**Remember:** `heap.pop()` removes the last item. `heapq.heappop(heap)` removes the smallest tuple and restores the heap. `[1]` extracts the number.
+
+**Complexity:** For n inputs and m distinct numbers, counting takes O(n) on average, heapify O(m), and k pops O(k log m). Total: **O(n + k log m)** time and **O(m)** space. If k and m both grow with n, this can reach O(n log n), so it doesn't guarantee the faster follow-up.
 
 </details>
