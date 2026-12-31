@@ -5,6 +5,7 @@
 3. [Two Sum](#two-sum)
 4. [Group Anagrams](#group-anagrams)
 5. [Top K Frequent Elements](#top-k-frequent-elements)
+6. [Encode and Decode Strings](#encode-and-decode-strings) · **Retry independently**
 
 ## Contains Duplicate
 
@@ -166,5 +167,82 @@ def topKFrequent(self, nums: list[int], k: int) -> list[int]:
 **Remember:** `heap.pop()` removes the last item. `heapq.heappop(heap)` removes the smallest tuple and restores the heap. `[1]` extracts the number.
 
 **Complexity:** For n inputs and m distinct numbers, counting takes O(n) on average, heapify O(m), and k pops O(k log m). Total: **O(n + k log m)** time and **O(m)** space. If k and m both grow with n, this can reach O(n log n), so it doesn't guarantee the faster follow-up.
+
+</details>
+
+
+## Encode and Decode Strings
+
+[NeetCode · Medium](https://neetcode.io/problems/string-encode-and-decode/question) · **Solved with help — retry independently**
+
+Before opening the notes, write both functions from scratch. Check that decoding your output gives back the original list for each case:
+
+~~~python
+[]
+[""]
+["a#b", "", "1234", "helloworld"]
+~~~
+
+<details>
+<summary>Show the two slices and walkthrough</summary>
+
+**Think two slices, not four moving pointers.** Write each word as its length, a #, then the word. Only search for # while reading the length.
+
+~~~text
+Index:    0  1  2  3  4  5  6  7  8  9 10 11 12
+Text:     3  #  a  #  b  0  #  4  #  1  2  3  4
+          ^  ^  ^        ^
+          i  j  start    end (next i and j)
+
+s[i:j]       = s[0:1] = "3"    -> read 3 characters
+s[start:end] = s[2:5] = "a#b"  -> the middle # is data
+~~~
+
+- **i stays put** at the first digit. **j scans** to # so even a length like 10 works.
+- **start and end are calculated**, not searched for. Start just after # and add the length. Python excludes the end index.
+- **Reset both to end.** The next length begins exactly where the previous slice stops.
+
+| i | j | Length | start | end | Word |
+|---|---|---|---|---|---|
+| 0 | 1 | 3 | 2 | 5 | "a#b" |
+| 5 | 6 | 0 | 7 | 7 | "" |
+| 7 | 8 | 4 | 9 | 13 | "1234" |
+
+Even the empty word moves us forward: we consume the prefix 0# and append the empty slice s[7:7].
+
+</details>
+
+<details>
+<summary>Show Python solution</summary>
+
+~~~python
+class Solution:
+    def encode(self, strs: list[str]) -> str:
+        encoded = []
+        for word in strs:
+            encoded.append(str(len(word)) + "#" + word)
+        return "".join(encoded)
+
+    def decode(self, s: str) -> list[str]:
+        decoded = []
+        i = 0
+        j = 0
+        while i < len(s):
+            while s[j] != "#":
+                j += 1
+
+            length = int(s[i:j])
+            start = j + 1
+            end = start + length
+            decoded.append(s[start:end])
+            i = end
+            j = end
+
+        return decoded
+~~~
+
+**Remember:** The inner loop only finds #. The outer loop extracts one whole word per iteration.
+
+**Complexity:** Each function takes O(n) time and O(n) space including output, where n is the encoded length.
 
 </details>
