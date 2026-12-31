@@ -5,7 +5,7 @@
 3. [Two Sum](#two-sum)
 4. [Group Anagrams](#group-anagrams)
 5. [Top K Frequent Elements](#top-k-frequent-elements)
-6. [Encode and Decode Strings](#encode-and-decode-strings) · **Retry independently**
+6. [Encode and Decode Strings](#encode-and-decode-strings)
 
 ## Contains Duplicate
 
@@ -173,18 +173,12 @@ def topKFrequent(self, nums: list[int], k: int) -> list[int]:
 
 ## Encode and Decode Strings
 
-[NeetCode · Medium](https://neetcode.io/problems/string-encode-and-decode/question) · **Solved with help — retry independently**
+[NeetCode · Medium](https://neetcode.io/problems/string-encode-and-decode/question)
 
-Before opening the notes, write both functions from scratch. Check that decoding your output gives back the original list for each case:
-
-~~~python
-[]
-[""]
-["a#b", "", "1234", "helloworld"]
-~~~
+How can you tell where each word ends if it can contain digits, `#`, or even be empty?
 
 <details>
-<summary>Show the two slices and walkthrough</summary>
+<summary>Show approach and solution</summary>
 
 **Think two slices, not four moving pointers.** Write each word as its length, a #, then the word. Only search for # while reading the length.
 
@@ -210,10 +204,7 @@ s[start:end] = s[2:5] = "a#b"  -> the middle # is data
 
 Even the empty word moves us forward: we consume the prefix 0# and append the empty slice s[7:7].
 
-</details>
 
-<details>
-<summary>Show Python solution</summary>
 
 ~~~python
 class Solution:
