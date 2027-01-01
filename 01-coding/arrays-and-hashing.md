@@ -6,6 +6,7 @@
 4. [Group Anagrams](#group-anagrams)
 5. [Top K Frequent Elements](#top-k-frequent-elements)
 6. [Encode and Decode Strings](#encode-and-decode-strings)
+7. [Product of Array Except Self](#product-of-array-except-self)
 
 ## Contains Duplicate
 
@@ -235,5 +236,60 @@ class Solution:
 **Remember:** The inner loop only finds #. The outer loop extracts one whole word per iteration.
 
 **Complexity:** Each function takes O(n) time and O(n) space including output, where n is the encoded length.
+
+</details>
+
+
+## Product of Array Except Self
+
+[NeetCode · Medium](https://neetcode.io/problems/products-of-array-discluding-self/question)
+
+How can you exclude the current number without dividing or multiplying the whole array again?
+
+<details>
+<summary>Show approach and solution</summary>
+
+**Intuition:** Multiply everything strictly to the left (prefix) by everything strictly to the right (suffix). At index 2, skip 4: (2 × 3) × 5 = 30.
+
+~~~text
+index       0   1   2   3
+nums       [2,  3,  4,  5]
+left  ->   [1,  2,  6, 24]
+right <-  [60, 20,  5,  1]
+            |   |   |   |
+result    [60, 40, 30, 24]
+~~~
+
+**Why start one position in?** The product of no numbers is 1. The first left value and last right value are already correct.
+
+~~~text
+Left:  range(1, 4)      visits 1 -> 2 -> 3   use neighbor i - 1
+Right: range(2, -1, -1) visits 2 -> 1 -> 0   use neighbor i + 1
+~~~
+
+The stop is excluded. In the backward loop, the first -1 lets us include index 0. The second -1 moves us backward.
+
+~~~python
+def productExceptSelf(self, nums: list[int]) -> list[int]:
+    n = len(nums)
+    left = [1] * n
+    right = [1] * n
+    result = [1] * n
+
+    for i in range(1, n):
+        left[i] = left[i - 1] * nums[i - 1]
+
+    for i in range(n - 2, -1, -1):
+        right[i] = right[i + 1] * nums[i + 1]
+
+    for i in range(n):
+        result[i] = left[i] * right[i]
+
+    return result
+~~~
+
+**Remember:** Multiply by the neighbor, not the current number. The backward loop already reverses direction, so don't reverse the index again.
+
+**Complexity:** O(n) time for three passes · O(n) extra space for the two helper arrays.
 
 </details>
